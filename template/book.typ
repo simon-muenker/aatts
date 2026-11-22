@@ -188,11 +188,3 @@ The checklist turns the scheme of @tab-imrad into questions for revising a draft
 #lorem(120)
 
 #lorem(100)
-
-#heading(numbering: none)[Declaration of Authorship]
-
-I hereby declare that I have written this thesis independently, that I have used no sources or aids other than those indicated, and that all passages taken from other works, literally or in substance, are marked as such.
-
-#v(2cm)
-
-City, #datetime.today().display("[month repr:long] [day], [year]") #h(1fr) Author Name
