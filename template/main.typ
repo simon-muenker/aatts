@@ -88,6 +88,6 @@
     slide(none, inset: 0pt, slides.layouts.title-split-content(..example-slides.cover-split)),
     slide(8, slides.layouts.base-content(..example-slides.results)),
     grid.cell(rowspan: 2, align: center, a4(article.layouts.base-content(..example-article.hero, example-article.body))),
-    slide(14, slides.layouts.base-content(..example-slides.closing)),
+    slide(11, slides.layouts.base-content(..example-slides.closing)),
   ),
 )

@@ -28,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Templates: the examples teach the structure they demonstrate. `article.typ` is an IMRaD short paper on IMRaD (four pages and references), with the structure as a tree and a table and the reliability scores of a worked example in its Results. `book.typ` is a short thesis that imports the sections of the article into its chapters and explains front matter, main matter and back matter (16 pages, padded with placeholder text). `slides.typ` is a ten-minute talk of 14 slides on structuring a talk; `poster.typ` follows the same IMRaD narrative on one page.
+- Template partials: `content.typ` replaces the `taxonomy` tree with the IMRaD tree `imrad` and adds `imrad-table` and `alpha-table`; the bibliography adds the writing guides and studies the examples cite.
+
 - **Breaking:** `title` is a named argument in every layout, as it already was in `base`: `slides.layouts.title(title: ..)`, `slides.layouts.title-split(image, title: ..)`, `book.layouts.title(title: ..)` and all `title-content` variants. All title parts are now optional.
 - `layouts.base` (article, poster, letter) fails on positional head parts (e.g. a title not passed as `title:`) instead of silently dropping them; theme `units` fail on unknown bases and non-length values, the letter `marks` on unknown kinds and keys, and `widgets.card` on a `highlight` that is not a colour, each w/ a message naming the argument.
 - `widgets.statement` is no longer a document heading: it keeps its size in every format (it shrank in the article and book), and stays out of the PDF outline and heading show rules.

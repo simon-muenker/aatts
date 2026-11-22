@@ -9,40 +9,41 @@
 #import "@preview/aatts:0.1.0": constants, slides, scales
 
 // ---- partials
-#import "partials/helpers.typ": split, gap, meta, vspace, hspace
+#import "partials/helpers.typ": split, gap, meta, note, vspace, hspace
 #import "partials/plugins.typ": tree, qr
-#import "partials/content.typ": byline, website, taxonomy, ega-figure, references
+#import "partials/content.typ": byline, website, imrad, ega-figure, references
 
-#let footer = [Presentation Title · Venue, Date]
+#let footer = [Structuring a Research Talk · Venue, Date]
 
 #show: slides.theme.style.with(footer: footer)
 #set document(
-  title: "Presentation Title",
+  title: "Structuring a Research Talk",
   author: "Author Name",
   date: auto,
 )
 
 // ---- helpers
-#let section-label(n, fill) = context text(
-  size: scales().font.lg,
-  fill: fill,
-  weight: "extrabold",
-  [Segment :: #n],
+// colour of each IMRaD segment, used on the agenda and in the slide titles
+#let colors = (
+  I: constants.palette.red,
+  M: constants.palette.green,
+  R: constants.palette.blue,
+  D: constants.palette.magenta,
 )
 
+// colored letter of the segment a slide belongs to, used in slide titles
+#let step(key) = text(fill: colors.at(key))[[#key]]
+
 // colored segment entry for the agenda slide
-#let segment(n, label, title, fill, body) = [
-  #text(fill: fill, weight: "semibold")[#n :: #upper(label)]
+#let segment(key, label, question, body) = [
+  #text(fill: colors.at(key), weight: "semibold")[#key :: #upper(label)]
   #hspace("sm")
-  #text(weight: "semibold", title)
-  #block(width: constants.span.p7, body)
+  #text(weight: "semibold", question)
+  #block(width: constants.span.p8, above: .5em, body)
 ]
 
 // cells side by side, w/ more room between the columns on slides
 #let split = split.with(gutter: "lg")
-
-// colored name of a third-party package, used in slide titles
-#let plugin(name) = text(fill: constants.palette.blue)[[#name]]
 
 
 // ============================================================
@@ -50,171 +51,195 @@
 // ============================================================
 
 #let cover = arguments(
-  title: [Presentation Title \ Spanning Two Lines],
-  subtitle: [A short subtitle that frames the talk and its central question],
+  title: [Structuring a Research Talk: \ IMRaD in Ten Minutes],
+  subtitle: [How to turn a paper into fourteen slides an audience can follow],
   meta-top: meta[
-    Optional top line, e.g. a funding note or the name of the venue.
+    Teaching Material · Venue, Date
   ],
   meta-bottom: byline,
 )
 
 #slides.layouts.title(..cover)
 
-// alternative cover: borderless image on the left, title content on the right
-#let cover-split = arguments(
-  image("assets/image-header_split.webp"),
-  title: [Short Title],
-  subtitle: [A subtitle that frames the talk],
-  meta-top: meta[
-    Optional top line, e.g. the venue.
-  ],
-  meta-bottom: byline,
-)
-
-#(slides.layouts.title-split)(..cover-split)
-
 
 // ============================================================
-// Agenda
+// Opening
 // ============================================================
 
-#slides.layouts.base(title: [Segments])[
-  #segment(1, "Layout", [Text, Columns & Cards], constants.palette.red)[
-    Two-column grids, highlighted cards, and a statement for the one sentence the audience should remember.
-  ]
-
-  #gap
-
-  #segment(2, "Data", [Bars, Tables & Numbers], constants.palette.green)[
-    Built-in bar charts and themed tables to report results without leaving Typst.
-  ]
-
-  #gap
-
-  #segment(3, "Plugins", [Plots, Trees, Code & QR], constants.palette.blue)[
-    `tdtr`, `codly` and `cades` styled with the aatts constants.palette.
-  ]
-]
-
-
-// ============================================================
-// Segment 1 :: Layout
-// ============================================================
-
-#slides.layouts.title(
-  title: [Layout Building Blocks],
-  subtitle: [How to structure a slide with grids, cards, and statements.],
-  meta-top: section-label(1, constants.palette.red),
-  meta-bottom: [
-    Author Name, et al. 2026. *Title of the Paper this Segment is Based on.* _Conference Name_
-  ],
-)
-
-#slides.layouts.base(title: [Two Columns | ${"text"} and {"list"}$])[
+#slides.layouts.base(title: [A Talk Is Heard Once, in Order])[
   #split(
     [
-      *Setting the scene.* A short paragraph describing the data, the participants, or the method. Keep it to two or three sentences.
+      *Context.* Readers of a paper skim, jump to the figures, and reread @booth-etal-2016-craft. An audience cannot: it hears every sentence once, in the order you chose.
 
       #gap
 
-      *Second thought.* Use `#gap` between blocks to keep vertical rhythm consistent across slides.
+      *Problem.* A talk told as the story of the project loses the audience before the finding arrives.#footnote[A tenet of journalism is that "the reader knows nothing" @zinsser-2006-writing; a listener knows even less.]
     ],
     [
-      - *First point* with a short explanation
-      - *Second point* referencing a footnote#footnote[Footnotes are set small and muted.]
-      - *Third point* with inline math $kappa = .82$
+      *Response.* Borrow the order the audience already knows from papers:
 
-      #gap
-
-      *Instruction* (simplified): #text(style: "italic")[
-        Does this example need additional context?
-        #text(fill: constants.palette.grey.medium)[Answers: Yes, No, Not Applicable]
-      ]
+      - *One question* per segment
+      - *One finding* per slide
+      - *One sentence* to remember at the end
     ],
   )
 ]
 
-#let key-message = arguments(title: [Key Message])[
+#slides.layouts.base(title: [Four Questions, Four Segments])[
+  #segment("I", "Introduction", [Why does it matter?])[
+    Context, problem, and the question the talk answers.
+  ]
+
+  #gap
+
+  #segment("M", "Methods", [How was it studied?])[
+    Just enough of the material and procedure to trust the result.
+  ]
+
+  #gap
+
+  #segment("R", "Results", [What was found?])[
+    One finding per slide, the claim in the title, the evidence below.
+  ]
+
+  #gap
+
+  #segment("D", "Discussion", [What does it mean?])[
+    Meaning, limits, and the one sentence to remember.
+  ]
+]
+
+#slides.layouts.base(title: [The Talk Mirrors the Paper, Scaled Down])[
   #split(
+    columns: (2fr, 1fr),
+    gutter: "md",
     align: left + horizon,
-    slides.widgets.statement(width: 100%, byline: [Supporting byline])[
-      One sentence the audience should remember.
-    ],
-    slides.widgets.card(width: 100%, title: [Note], highlight: constants.palette.blue)[
-      Additional context in a highlighted card.
+    tree(scale: 100%, imrad),
+    [
+      Each *section* of the paper becomes a *segment* of the talk; each *move* becomes one or two slides.
+
+      #vspace("sm")
+
+      #slides.widgets.card(title: [Cut, Don't Compress], highlight: constants.palette.blue)[
+        A talk is not a paper read faster. Leave out what the audience does not need to follow the argument.
+      ]
+
+      #vspace("xs")
+      #note[Tree set with `tdtr` from a nested list.]
     ],
   )
 ]
 
-#slides.layouts.base(..key-message)
+#slides.layouts.base(title: [Spend the Minutes Where the News Is])[
+  #split(
+    columns: (1fr, 1.2fr),
+    [
+      #table(
+        columns: (1fr, auto, auto),
+        align: (left, right, right),
+        table.header([Segment], [Minutes], [Slides]),
+        [#step("I") Introduction], [2], [3],
+        [#step("M") Methods], [2], [2],
+        [#step("R") Results], [4], [4],
+        [#step("D") Discussion], [1.5], [2],
+        [Closing], [0.5], [1],
+        [*Total*], [*10*], [*12*],
+      )
+      #note[A suggested budget, plus a title and a final slide.]
+    ],
+    [
+      #slides.widgets.bar-chart(
+        (label: [Results], share: .40, value: [40 %], color: colors.R),
+        (label: [Introduction], share: .20, value: [20 %], color: colors.I),
+        (label: [Methods], share: .20, value: [20 %], color: colors.M),
+        (label: [Discussion], share: .15, value: [15 %], color: colors.D),
+        (label: [Closing], share: .05, value: [5 %], color: constants.palette.grey.medium),
+      )
+      #note[Share of the ten minutes per segment.]
+    ],
+  )
+]
 
-#let cards = arguments(title: [Cards in the Palette])[
+
+// ============================================================
+// Introduction, Methods
+// ============================================================
+
+#let problem = arguments(title: [Open With a Problem, Not a Topic #hspace("sm") #step("I")])[
   #context grid(
     columns: (1fr, 1fr, 1fr),
     gutter: scales().space.md,
-    slides.widgets.card(title: [Red], highlight: constants.palette.red)[
-      Default highlight, for the main finding.
+    slides.widgets.card(title: [Topic], highlight: constants.palette.red)[
+      _I am studying_ how humans and language models answer a questionnaire,
     ],
-    slides.widgets.card(title: [Green], highlight: constants.palette.green)[
-      Assumptions or a positive result.
+    slides.widgets.card(title: [Question], highlight: constants.palette.olive)[
+      _because I want to find out_ whether the models answer as consistently as humans,
     ],
-    slides.widgets.card(title: [Blue], highlight: constants.palette.blue)[
-      Notes, context, and open questions.
+    slides.widgets.card(title: [Significance], highlight: constants.palette.green)[
+      _in order to help my audience understand_ whether such answers can stand in for people.
     ],
-    slides.widgets.card(title: [Olive], highlight: constants.palette.olive)[
-      Secondary accent for side remarks.
+  )
+
+  #gap
+
+  Say the problem within the first minute. A topic alone invites the audience to ask _so what?_ @booth-etal-2016-craft
+]
+
+#slides.layouts.base(..problem)
+
+#slides.layouts.base(title: [Define Each Measure Once #hspace("sm") #step("M")])[
+  #split(
+    columns: (1fr, 1.15fr),
+    align: left + horizon,
+    [
+      *Reliability.* Cronbach's $alpha$ of $k$ items, from the variances $sigma_i^2$ of the items and $sigma_X^2$ of the sum score:
+
+      $ alpha = k / (k - 1) (1 - (sum_(i=1)^k sigma_i^2) / sigma_X^2) $
+
+      #vspace("sm")
+
+      Show the formula only if the audience needs it to read the results; otherwise, name the measure and its range.
     ],
-    slides.widgets.card(title: [Magenta], highlight: constants.palette.magenta)[
-      Secondary accent for contrasts.
-    ],
-    slides.widgets.card(title: [Grey], highlight: constants.palette.grey.medium)[
-      Medium grey default for side remarks.
+    [
+      ```py
+      def cronbach_alpha(x):
+          """x: respondents x items."""
+          k = x.shape[1]
+          items = x.var(axis=0, ddof=1).sum()
+          total = x.sum(axis=1).var(ddof=1)
+          return k / (k - 1) * (1 - items / total)
+      ```
+
+      #vspace("xs")
+      #note[Fenced blocks become `codly` listings via one show rule.]
     ],
   )
 ]
 
-#slides.layouts.base(..cards)
-
 
 // ============================================================
-// Segment 2 :: Data
+// Results
 // ============================================================
 
-#slides.layouts.title(
-  title: [Reporting Results],
-  subtitle: [Bar charts and tables that match the rest of the deck.],
-  meta-top: section-label(2, constants.palette.green),
-)
-
-#let results = arguments(title: [Group A Varies, Group B Converges])[
+#let results = arguments(title: [Humans Answer Most Consistently #hspace("sm") #step("R")])[
   #split(
     columns: (1.25fr, 1fr),
     [
       #slides.widgets.bar-chart(
-        (label: [*X* - Group A], share: .59, value: [59%], color: constants.palette.green),
-        (label: [*X* - Group B], share: .82, value: [82%], color: constants.palette.red),
-        (label: [*Y* - Group A], share: .53, value: [53%], color: constants.palette.green),
-        (label: [*Y* - Group B], share: .94, value: [94%], color: constants.palette.red),
+        (label: [Human Full], share: .82, value: [.82], color: colors.R),
+        (label: [Mistral 7B], share: .53, value: [.53], color: constants.palette.grey.medium),
+        (label: [Qwen2.5 7B], share: .47, value: [.47], color: constants.palette.grey.medium),
+        (label: [Random], share: .09, value: [.09], color: constants.palette.grey.medium),
       )
-      _Share of positive answers per item (mean)_
-
-      #gap
-
-      #table(
-        columns: (1fr, auto, auto),
-        align: (left, right, right),
-        table.header([Agreement $kappa$], [Group A], [Group B]),
-        [*Condition X*], [.345], [.560],
-        [*Condition Y*], [.385], [*.819*],
-      )
+      #note[Mean Cronbach's $alpha$ over four humor styles @munker-2025-fingerprinting]
     ],
     [
-      Group A reaches only *fair agreement* in both conditions. In contrast, Group B agrees strongly, but almost always gives the same answer.
+      The title states the *finding* as a sentence; the chart below is its *evidence*.
 
       #gap
 
-      #slides.widgets.card(title: [Interpretation])[
-        High agreement can reflect a shared default rather than independent judgments.
+      #slides.widgets.card(title: [Assertion–Evidence], highlight: colors.R)[
+        Sentence titles with visual evidence improved comprehension over topic-and-bullet slides @garner-alley-2013-slides.
       ]
     ],
   )
@@ -222,157 +247,90 @@
 
 #slides.layouts.base(..results)
 
-#let design = arguments(title: [Design Choices])[
+#slides.layouts.base(title: [Human Answers Form Four Groups #hspace("sm") #step("R")])[
   #split(
-    columns: (1.75fr, 1fr),
-    table(
-      columns: (auto, 1fr, auto, auto),
-      align: (left, left, right, right),
-      table.header([Dataset], [Operationalizes], [$|C|$], [$|Q|$]),
-      [*Alpha*], [everyday practice], [16], [5,081],
-      [*Beta*], [norms and customs], [45], [1,227],
-      [*Gamma*], [applied etiquette], [71], [1,727],
-      [*Delta*], [history and geography], [10], [1,819],
-    ),
-    [
-      #vspace("sm")
-      - *41 models* grouped by family, 0.27--14B parameters.
-      - Categories ($C$) mapped by questions ($Q$) onto *seven regions*.
-    ],
-  )
-
-  #gap
-
-  #slides.widgets.card(
-    title: [Assumption],
-    width: constants.span.p9,
-    highlight: constants.palette.green,
-  )[
-    If the datasets share a construct, their orderings should match.
-  ]
-]
-
-#slides.layouts.base(..design)
-
-#slides.layouts.base(title: [Imported PDF as Figure])[
-  #ega-figure(height: 76%)
-]
-
-
-// ============================================================
-// Segment 3 :: Plugins
-// ============================================================
-
-#slides.layouts.title(
-  title: [Plugins],
-  subtitle: [Third-party packages, styled with the aatts palette.],
-  meta-top: section-label(3, constants.palette.blue),
-  meta-bottom: text(fill: constants.palette.grey.medium)[
-    `@preview/tdtr` · `@preview/codly` · `@preview/cades`
-  ],
-)
-
-#slides.layouts.base(title: [Tidy Trees #hspace("sm") #plugin[tdtr]])[
-  #split(
-    columns: (1.5fr, 1fr),
-    gutter: "md",
+    columns: (1.6fr, 1fr),
     align: left + horizon,
-    tree(scale: 160%, taxonomy),
+    ega-figure(height: 9cm),
     [
-      Trees are written as a *nested bullet list*; nesting depth defines the hierarchy.
+      The items of the questionnaire group into *four communities*, one per humor style.
 
-      #vspace("sm")
+      #gap
 
-      #slides.widgets.card(title: [Tip], highlight: constants.palette.blue)[
-        `draw-node` and `draw-edge` accept stroke and fill, so trees can follow the deck colors.
-      ]
+      Point the audience to what they should see: _"each colour is one style."_ A figure rarely speaks for itself @booth-etal-2016-craft.
     ],
   )
 ]
 
-#slides.layouts.base(title: [Code Listings #hspace("sm") #plugin[codly]])[
+
+// ============================================================
+// Discussion, Closing
+// ============================================================
+
+#let key-message = arguments(title: [Say What It Means, and Where It Stops #hspace("sm") #step("D")])[
   #split(
-    codly.new(
-      ```py
-      def agreement(rows):
-          """Share of equal label pairs."""
-          pairs = [
-              (a, b)
-              for row in rows
-              for a, b in zip(row, row[1:])
-          ]
-          same = sum(a == b for a, b in pairs)
-          return same / len(pairs)
-      ```,
-      file: "agreement.py",
-    ),
-    [
-      ```diff-rs
-      -fn greet(name: &str) -> String {
-      -    format!("Hello, {name}!")
-      +fn greet(name: &str, de: bool) -> String {
-      +    match de {
-      +        true => format!("Hallo, {name}!"),
-      +        false => format!("Hello, {name}!"),
-      +    }
-       }
-      ```
-
-      #vspace("xs")
-      _Fenced blocks become codly listings via one show rule; diffs use the `diff-<lang>` tag._
+    align: left + horizon,
+    slides.widgets.statement(width: 100%, highlight: colors.D, byline: [Answer the question from the opening])[
+      In this example, reliability separates human from model answers.
+    ],
+    slides.widgets.card(width: 100%, title: [Limits], highlight: constants.palette.blue)[
+      One questionnaire, two 7B models, one random baseline. Name the limits before the audience does @booth-etal-2016-craft.
     ],
   )
 ]
+
+#slides.layouts.base(..key-message)
 
 #let closing = arguments[
   #slides.widgets.statement(
-    byline: [A closing thought before the wrap up],
+    byline: [Leave the audience with one thought it did not have before @zinsser-2006-writing],
     highlight: constants.palette.blue,
     width: constants.span.p10,
   )[
-    A bold statement slide works well to end a segment or to land the main argument of the talk.
+    End on the one sentence you want the audience to repeat after the talk.
   ]
 ]
 
 #slides.layouts.base(..closing)
 
-
-// ============================================================
-// Closing
-// ============================================================
-
 #slides.layouts.base(title: [Wrap Up])[
-  #block(width: constants.span.p7)[
-    *First takeaway.* Disagreement between annotators is a signal, not noise @schwager-etal-2026-unsampled. \
-    *Second takeaway.* Results must be scoped to the material they were measured on @munker-2025-fingerprinting.
+  #block(width: constants.span.p9)[
+    *First takeaway.* Follow the IMRaD order the audience already knows from papers. \
+    *Second takeaway.* Put the claim in the slide title and the evidence below it @garner-alley-2013-slides.
 
     #vspace("xs")
 
-    *$arrow$ Recommendation.* What the audience should do differently after this talk, in one or two sentences.
+    *$arrow$ Recommendation.* Spend most of the minutes on the Results, and rehearse to time.
 
     #gap
 
-    *? Open question one, phrased for discussion?* \
-    *? Open question two, phrased for discussion?*
+    *? Which slide could the audience skip without losing the argument?* \
+    *? What is the one sentence they should repeat?*
   ]
 ]
 
 #slides.layouts.base[
-  #references()
+  #references(title: [References])
 ]
 
-#slides.layouts.base[
-  #split(
-    align: (left + horizon, center + horizon),
-    [
-      #slides.widgets.statement(width: 100%, byline: [author\@affiliation.org])[
-        Thank you!
-      ]
-    ],
-    [
-      _visit our website_ #hspace("xs") #plugin[cades]
-      #vspace("xs")
-      #qr(website, width: 7cm)
-    ],
-  )
-]
+
+// ============================================================
+// Final Slide
+// ============================================================
+
+// borderless image on the left, title content on the right
+#let cover-split = arguments(
+  image("assets/image-header_split.webp"),
+  title: [Thank You],
+  subtitle: [Questions and discussion],
+  meta-top: meta[
+    Structuring a Research Talk · Venue, Date
+  ],
+  meta-bottom: [
+    #byline
+    #vspace("sm")
+    #qr(website, width: 3.5cm)
+  ],
+)
+
+#(slides.layouts.title-split)(..cover-split)

@@ -390,9 +390,3 @@ The full examples in [template](template/) also show third-party packages (`tdtr
 ## License
 
 The package (everything outside `template/`) is licensed under the [MIT License](LICENSE). The files in `template/` are licensed under [MIT-0](https://spdx.org/licenses/MIT-0.html): you can use, modify, and distribute documents created from the template without attribution. However, the photograph `template/assets/image-header_split.webp` was taken on film and digitized by the author, Simon Münker, and is released under the same MIT. Please attribute the author when using the picture.
-
-## Roadmap
-
-- **Templates: Article:** rewrite the example article as an IMRaD short paper that keeps the tree and the table to explain the structure, and the results to illustrate the Results section.
-- **Templates: Book:** write the example book as a short thesis with educational content similar to the IMRaD article, explaining the structure of a thesis (chapters, front and back matter) while demonstrating the theme's features.
-- **Templates: Slides:** rewrite the example slides with educational content similar to the IMRaD article, explaining how to structure a talk while demonstrating the theme's features.
