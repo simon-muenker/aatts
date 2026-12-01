@@ -34,7 +34,7 @@ The project contains one starter file per format. Pick the one you need, edit it
 typst watch slides.typ  # or poster.typ, article.typ, book.typ, letter.typ
 ```
 
-To use the design system in an existing project, import the modules directly as below describes.
+To use the design system in an existing project, import the modules directly as described below.
 
 ## Design System
 
@@ -91,7 +91,7 @@ A theme only applies to its own body. Nesting themes, e.g. a slide rendered as a
 
 ## Fonts
 
-Fonts are not bundled with the package. The themes try Helvetica Neue, Helvetica, Liberation Sans and Arial in that order; if none is available, Typst falls back to its default font. Pass your own stack to either theme to change it:
+Fonts are not bundled with the package. The themes try Helvetica Neue, Helvetica, Liberation Sans and Arial in that order; if none is available, Typst falls back to its default font. Pass your own stack to any theme to change it:
 
 ```typ
   #show: slides.theme.style.with(font-families: ("Inter", "Arial"))
@@ -231,7 +231,7 @@ The theme sets an A4 page (`paper`), a running `header` from the second page on,
 
 ### `layouts.base`
 
-Stacks the title block (`meta-top`, title, `subtitle`, accent line, `authors, abstract`) and the body. The title block is left out when none of its parts are given; `meta-top` is set as given, like in the other formats. `columns: 2` sets the body in two columns below a full-width title block. The title block alone is available as `layouts.title-content`.
+Stacks the title block (`meta-top`, title, `subtitle`, accent line, `authors, abstract`) and the body. The title block is left out when none of its parts are given; `meta-top` is set as given, like in the other formats. The body is set in `columns` columns (default 2; `columns: 1` for a single column) below a full-width title block. The title block alone is available as `layouts.title-content`.
 
 Like the matter layouts of the book, `base` is applied with a show rule, `#show: article.layouts.base.with(..)`, so the rest of the file is its body; calling it with the body in brackets, `#article.layouts.base(..)[..]`, works as well. The same holds for the poster and letter `base`.
 
@@ -409,7 +409,7 @@ The starters share their helpers in `partials/`. They are part of your project, 
 
 ## Development
 
-**NOTE:** The development workflow is optimized and test for macOS only. The `make` targets may break on other operating systems.
+**NOTE:** The development workflow is optimized and tested for macOS only. The `make` targets may break on other operating systems.
 
 | Command               | Description                                                           |
 |-----------------------|-----------------------------------------------------------------------|
