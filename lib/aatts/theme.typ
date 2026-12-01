@@ -14,10 +14,12 @@
     fill: constants.palette.grey.dark,
     size: font.md,
     lang: lang,
+    // justified text avoids a last line of a single word
+    costs: (runt: 300%),
   )
   set par(
     leading: constants.leading.body,
-    spacing: 1.0em
+    spacing: 1.0em,
   )
 
   // headings
@@ -63,6 +65,7 @@
 
   // figures
   show figure.caption: set text(size: font.sm, fill: constants.palette.grey.medium)
+  show figure.caption: set par(justify: false)
   set figure(gap: space.sm)
 
   // superscripts (footnote marks), fixed metrics as some fonts

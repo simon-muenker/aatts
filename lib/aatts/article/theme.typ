@@ -16,7 +16,7 @@
     spacing: 1.2em,
   )
 
-  // headings, numbered sections (= 1, == 1.1, === unnumbered run-in)
+  // headings, numbered sections (= 1, == 1.1, === and below unnumbered)
   set heading(numbering: "1.1")
 
   show heading.where(level: 1): set text(size: font.lg)
@@ -27,6 +27,8 @@
   show heading.where(level: 2): set text(size: font.lg * sub)
   show heading.where(level: 2): set block(above: space.lg * sub, below: space.md * sub)
 
+  let minor-headings = selector.or(..range(3, 7).map(l => heading.where(level: l)))
+  show minor-headings: set heading(numbering: none)
   show heading.where(level: 3): set text(size: font.md)
   show heading.where(level: 3): set block(above: space.md, below: space.sm)
 
@@ -38,7 +40,8 @@
   set table(inset: (x: font.md * .64, y: font.md * .42))
 
   // figures
-  show figure.caption: set align(left)
+  // captions flush left w/ the column, also below a narrower figure
+  show figure.caption: it => block(width: 100%, align(left, it))
   set figure(gap: space.md)
   show figure: set block(above: space.lg, below: space.lg)
 
