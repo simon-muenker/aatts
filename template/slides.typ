@@ -110,22 +110,18 @@
 ]
 
 #slides.layouts.base(title: [The Talk Mirrors the Paper, Scaled Down])[
+  #tree(imrad)
+
+  #gap
+
   #split(
-    columns: (2fr, 1fr),
-    gutter: "md",
-    align: left + horizon,
-    tree(scale: 100%, imrad),
     [
-      Each *section* of the paper becomes a *segment* of the talk; each *move* becomes one or two slides.
+      Each *section* of the paper becomes a *segment* of the talk, each *move* one or two slides.
 
-      #vspace("sm")
-
-      #slides.widgets.card(title: [Cut, Don't Compress], highlight: constants.palette.blue)[
-        A talk is not a paper read faster. Leave out what the audience does not need to follow the argument.
-      ]
-
-      #vspace("xs")
       #note[Tree set with `tdtr` from a nested list.]
+    ],
+    slides.widgets.card(title: [Cut, Don't Compress], highlight: constants.palette.blue)[
+      A talk is not a paper read faster. Leave out what the audience does not need to follow the argument.
     ],
   )
 ]
@@ -169,11 +165,12 @@
   #context grid(
     columns: (1fr, 1fr, 1fr),
     gutter: scales().space.md,
+    align: top,
     slides.widgets.card(title: [Topic], highlight: constants.palette.red)[
-      _I am studying_ how humans and language models answer a questionnaire,
+      _I am studying_ how humans and language models respond to statements about their humor,
     ],
     slides.widgets.card(title: [Question], highlight: constants.palette.olive)[
-      _because I want to find out_ whether the models answer as consistently as humans,
+      _because I want to find out_ whether the models answer as consistently as humans do,
     ],
     slides.widgets.card(title: [Significance], highlight: constants.palette.green)[
       _in order to help my audience understand_ whether such answers can stand in for people.
@@ -182,7 +179,7 @@
 
   #gap
 
-  Say the problem within the first minute. A topic alone invites the audience to ask _so what?_ @booth-etal-2016-craft
+  Say the problem in the first minute: a topic alone invites a _so what?_ @booth-etal-2016-craft
 ]
 
 #slides.layouts.base(..problem)
@@ -192,7 +189,7 @@
     columns: (1fr, 1.15fr),
     align: left + horizon,
     [
-      *Reliability.* Cronbach's $alpha$ of $k$ items, from the variances $sigma_i^2$ of the items and $sigma_X^2$ of the sum score:
+      *Reliability.* Cronbach's $alpha$ of $k$ items, from the item variances $sigma_i^2$ and the variance of the sum, $sigma_X^2$:
 
       $ alpha = k / (k - 1) (1 - (sum_(i=1)^k sigma_i^2) / sigma_X^2) $
 
@@ -239,7 +236,7 @@
       #gap
 
       #slides.widgets.card(title: [Assertion–Evidence], highlight: colors.R)[
-        Sentence titles with visual evidence improved comprehension over topic-and-bullet slides @garner-alley-2013-slides.
+        Sentence titles with visual evidence improved comprehension over topics and bullets @garner-alley-2013-slides.
       ]
     ],
   )
@@ -269,9 +266,10 @@
 
 #let key-message = arguments(title: [Say What It Means, and Where It Stops #hspace("sm") #step("D")])[
   #split(
+    columns: (1.3fr, 1fr),
     align: left + horizon,
     slides.widgets.statement(width: 100%, highlight: colors.D, byline: [Answer the question from the opening])[
-      In this example, reliability separates human from model answers.
+      Here, reliability separates human from model answers.
     ],
     slides.widgets.card(width: 100%, title: [Limits], highlight: constants.palette.blue)[
       One questionnaire, two 7B models, one random baseline. Name the limits before the audience does @booth-etal-2016-craft.
@@ -294,7 +292,7 @@
 #slides.layouts.base(..closing)
 
 #slides.layouts.base(title: [Wrap Up])[
-  #block(width: constants.span.p9)[
+  #block(width: constants.span.p12)[
     *First takeaway.* Follow the IMRaD order the audience already knows from papers. \
     *Second takeaway.* Put the claim in the slide title and the evidence below it @garner-alley-2013-slides.
 
@@ -309,8 +307,8 @@
   ]
 ]
 
-#slides.layouts.base[
-  #references(title: [References])
+#slides.layouts.base(title: [References])[
+  #references(title: none)
 ]
 
 

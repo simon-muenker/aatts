@@ -44,7 +44,7 @@
 )
 
 // "presentation-16-9", w/ the footer of the slides theme unless n is none
-#let slide(n, body, inset: slides.units.space.lg) = minipage(28cm, 15.75cm, inset, slide-w, {
+#let slide(n, body, inset: slides.units.space.lg) = minipage(29.7cm, 29.7cm * 9 / 16, inset, slide-w, {
   show: slides.theme.typography
 
   body
@@ -57,7 +57,7 @@
   }
 })
 
-// "a4", first page only (the rest is clipped), fit to the height of two stacked slides
+// "a4", first page only, fit to the height of two stacked slides
 #let a4(body) = minipage(21cm, 29.7cm, article.units.space.xl, (2 * slide-h + gutter) / calc.sqrt(2), block(
   height: 100%,
   clip: true,
@@ -87,7 +87,7 @@
     slide(none, slides.layouts.title-content(..example-slides.cover)),
     slide(none, inset: 0pt, slides.layouts.title-split-content(..example-slides.cover-split)),
     slide(8, slides.layouts.base-content(..example-slides.results)),
-    grid.cell(rowspan: 2, align: center, a4(article.layouts.base-content(..example-article.hero, example-article.body))),
+    grid.cell(rowspan: 2, align: center, a4(article.layouts.base-content(..example-article.hero, example-article.first-page))),
     slide(11, slides.layouts.base-content(..example-slides.closing)),
   ),
 )

@@ -2,9 +2,11 @@
 #import "@preview/aatts:0.2.0": constants, poster
 
 // ---- partials
-#import "partials/helpers.typ": gap, note, meta
-#import "partials/plugins.typ": tree, qr
-#import "partials/content.typ": byline, website, imrad, ega-figure, references
+#import "partials/helpers.typ": gap, meta
+#import "partials/plugins.typ": qr
+#import "partials/content.typ": byline, website, imrad-table, ega-figure, references
+#import "partials/displays.typ": quoted
+#import "partials/diagrams.typ": flow
 
 #show: poster.theme.style
 #set document(
@@ -45,12 +47,12 @@
 
   #gap
 
-  *Problem.* The four headings do not say what goes under them. A section can still retell the history of a project or string sources together without stating a problem @booth-etal-2016-craft.
+  *Problem.* The four headings do not say what goes under them. A section can still retell the history of a project or string sources together without stating a problem @booth-etal-2016-craft. The cost falls on the reader, who cannot find the claim and walks on to the next poster.
 
   #gap
 
   #poster.widgets.card(title: [Research Question], highlight: constants.palette.green)[
-    What does each IMRaD section owe its reader, and how can a writer check that a draft delivers it?
+    What does each IMRaD section owe its reader, and how can a writer check a draft?
   ]
 
   == Methods
@@ -59,97 +61,97 @@
 
   #gap
 
-  *Procedure.* Each piece of advice was assigned to the section where a reader expects it, then grouped into the _moves_ a section makes.
+  *Procedure.* Each piece of advice was assigned to the section where a reader expects it, then grouped into the _moves_ a section makes, the steps to its answer.
 
   #gap
 
-  #tree(scale: 170%, stroke: "sm", imrad)
+  #flow(
+    columns: 3,
+    [Collect\ advice],
+    [Assign it to\ a section],
+    [Group it\ into moves],
+    [State one\ question],
+    [Test it on\ a paragraph],
+    [Revise\ the scheme],
+  )
 
   #gap
 
-  *Worked example.* The Results are illustrated with the reliability of answers to the Humor Styles Questionnaire @munker-2025-fingerprinting, measured as Cronbach's $alpha$ of $k$ items:
+  *Worked example.* The Results are illustrated with a study that compares the answers of humans and language models to the Humor Styles Questionnaire (HSQ) @munker-2025-fingerprinting. It serves to show how a finding is reported, not to make a claim about the models. A method needs enough detail for a reader to judge the study, and no more: dead ends are left out unless they teach something @booth-etal-2016-craft. Clear method writing is a linear sequence of steps @zinsser-2006-writing.
 
   #gap
 
-  $ alpha = k / (k - 1) (1 - (sum_(i=1)^k sigma_i^2) / sigma_X^2) $
+  *Test.* The scheme then serves as a test of a draft, which passes if every answer is yes:
+
+  #{
+    set par(justify: false)
+    [
+      - Does every section answer one question?
+      - Does the Introduction state a problem?
+      - Does every result open with its finding?
+      - Does the Discussion name the limits?
+      - Is every word necessary?
+    ]
+  }
 
   #colbreak()
 
   == Results
 
-  *One question per section.* Each IMRaD section answers exactly one question of the reader: the Introduction why the work matters, the Methods how it was studied, the Results what was found, and the Discussion what it means.
+  *One question per section.* Each IMRaD section answers exactly one question of the reader, and makes two or three moves to answer it.
 
   #gap
 
-  *Human answers form four groups.* The items of the questionnaire group into one community per humor style.
+  #{
+    show table: set text(size: .8em)
+    imrad-table()
+  }
 
   #gap
 
-  #ega-figure(width: 80%)
+  *The problem is the decisive move.* It names a condition, something the field does not know, and its consequence, the cost of not knowing it @booth-etal-2016-craft. The response then states the question or, better, the answer, so that a reader knows what to look for in the rest of the poster. Without a cost, there is no reason for anyone to read on.
 
   #gap
 
-  *Humans answer most consistently.* The full human condition reaches the highest $alpha$ in every style; most models stay far below it.
-
-  #let group(title) = (
-    table.hline(stroke: 0.05em),
-    table.cell(colspan: 5, align: center, strong(title)),
-    table.hline(stroke: 0.05em),
-  )
+  *A finding comes before its evidence.* A graphic rarely speaks for itself, so the text says what to see in it @booth-etal-2016-craft. In the worked example, human answers form four groups: the items largely divide into one community per humor style. The caption only describes the data; the claim stays in the text.
 
   #gap
 
-  #figure(
-    kind: table,
-    text(size: 0.8em, table(
-      columns: 5,
-      align: (left, right, right, right, right),
-      stroke: none,
-      table.vline(x: 1, stroke: 0.05em),
+  #ega-figure(width: 95%)
 
-      table.header[][Aff.][See.][Agg.][Sed.],
+  #gap
 
-      ..group[Baseline Conditions],
-      [Random],       [0.089],   [0.134],   [0.083],   [0.065],
-      [Human Items],  [0.118],   [0.105],   [0.084],   [0.103],
-      [Human Full],   [*0.841*], [*0.820*], [*0.790*], [*0.815*],
+  *A few numbers need no table.* Humans answer most consistently: their reliability lies between 0.790 and 0.841 in every style, that of the random baseline stays below 0.14 @munker-2025-fingerprinting. A sentence says so in less space, and leaves the interpretation to the Discussion.
 
-      ..group[LLMs w/ 5-item context window],
-      [Llama3.1 8B],  [0.138],   [0.091],   [0.087],   [0.149],
-      [Llama3.3 70B], [0.063],   [0.144],   [0.087],   [0.076],
-      [Mistral 7B],   [0.460],   [0.513],   [0.514],   [*0.617*],
-      [Mistral 123B], [0.220],   [0.242],   [0.157],   [0.232],
-      [Qwen2.5 7B],   [*0.492*], [*0.535*], [*0.551*], [0.298],
-      [Qwen2.5 72B],  [0.094],   [0.138],   [0.084],   [0.113],
-    )),
-    caption: [
-      Cronbach's $alpha$ per humor style of the HSQ @munker-2025-fingerprinting. The highest score per column and group is set in bold.
-    ],
-  )
+  #gap
+
+  *The same logic holds in a sentence.* Readers expect the familiar at its beginning and the new information at its end @gopen-swan-1990-science. What IMRaD does for a poster, this order does for a sentence: it lets the reader predict where to look.
 
   #colbreak()
 
   == Discussion
 
-  *Main point.* The headings mark the places; one question per section fills them. A writer can check every paragraph against the four questions and cut or move what answers none of them @zinsser-2006-writing.
+  *Main point.* The headings mark the places; one question per section fills them. A writer can check every paragraph against the four questions and cut or move what answers none of them @zinsser-2006-writing. The scheme puts existing rules where readers need them.
 
   #gap
 
-  *Other formats.* A talk, a poster, and a thesis answer the same four questions at different lengths. On slides, a title that states the finding improves comprehension @garner-alley-2013-slides.
+  *Other formats.* A talk, a poster, and a thesis answer the same four questions at different lengths. On slides, a title that states the finding improves comprehension @garner-alley-2013-slides; on a poster, the same title lets a passing reader decide whether to stay.
 
   #gap
 
-  #poster.widgets.card(title: [Limits], highlight: constants.palette.blue)[
+  #poster.widgets.card(title: [Limits], highlight: constants.palette.red)[
     A small set of English-language sources, no test with readers. IMRaD is a convention: many fields merge Results and Discussion or argue in a plan of their own.
   ]
 
   == Conclusion
 
-  *Write for the reader who is looking for something.* Put the question, the answer, and the evidence where that reader will look, and stop when the point is made.
+  *Write for the reader who is looking for something.* Put the question, the answer, and the evidence where that reader will look, and stop when the point is made. The same four questions structure a paper, a talk, and a thesis, which differ in length but not in their purpose. Stating one question per section turns four headings into a checklist that a writer can apply to any draft.
 
   #gap
 
-  #note[Scan the code for the paper, the slides, and the template.]
+  #quoted(attribution: cite(<zinsser-2006-writing>, form: "prose"))[
+    The secret of good writing is to strip every sentence to its cleanest components.
+  ]
 
   #references(title: [References])
 ]
