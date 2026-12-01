@@ -45,11 +45,12 @@
   {
     set par(justify: false)
     table(
-    columns: (auto, auto, 1fr),
-    align: left,
-    table.header[Section][Question][Content],
-    ..imrad-rows.map(((section, question, content)) => (strong(section), question, content)).flatten(),
-  )
+      columns: (auto, 1fr, 1fr),
+      // also in a float, which would pass on its own alignment
+      align: left + top,
+      table.header[Section][Question][Content],
+      ..imrad-rows.map(((section, question, content)) => (strong(section), question, content)).flatten(),
+    )
   },
   caption: [The four IMRaD sections, the question each answers, and its content.],
   ..args,
@@ -58,7 +59,7 @@
 // figure from an imported PDF, `args` go to the image (e.g. `height: 76%`)
 #let ega-figure(..args) = figure(
   image("../assets/image-graph_ega.pdf", ..args),
-  caption: [The EGA plot of human answers to the HSQ @munker-2025-fingerprinting.],
+  caption: [EGA plot of human HSQ answers #box[@munker-2025-fingerprinting.]],
 )
 
 // reliability scores of the worked example, `args` go to the figure (e.g. `caption: [..]`)
@@ -72,7 +73,7 @@
     [Mistral 7B],   [0.460],   [0.513],   [0.514],   [0.617],
     [Qwen2.5 7B],   [0.492],   [0.535],   [0.551],   [0.298],
   ),
-  caption: [Cronbach's $alpha$ per HSQ humor style @munker-2025-fingerprinting, the highest per column in *bold*.],
+  caption: [Cronbach's $alpha$ per HSQ humor style @munker-2025-fingerprinting, highest scores in *bold*.],
   ..args,
 )
 

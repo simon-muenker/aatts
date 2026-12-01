@@ -1,4 +1,4 @@
-// layout helpers shared by the slides, poster and article starters
+// layout helpers shared by the starters
 //
 // all helpers read their sizes from the unit setup of the active theme
 // (like the aatts widgets), so the same call scales with each format
@@ -14,6 +14,12 @@
 #let vspace(key) = context v(scales().space.at(key))
 #let hspace(key) = context h(scales().space.at(key))
 
+// strokes of figures: `light` for rules and frames, `dark` for edges and arrows (context only)
+#let strokes() = (
+  light: scales().weight.sm + constants.palette.grey.medium,
+  dark: scales().weight.md + constants.palette.grey.dark,
+)
+
 
 // cells side by side, `gutter` is a key of the space scale of the theme or a length
 #let split(
@@ -27,6 +33,16 @@
   align: align,
   ..cells
 )
+
+// `body` scaled down to the available width, as is if it is narrower
+#let fit(body) = layout(size => {
+  let width = measure(body).width
+  if width > size.width {
+    scale(size.width / width * 100%, reflow: true, body)
+  } else {
+    body
+  }
+})
 
 // vertical rhythm between blocks of a section
 #let gap = vspace("md")
