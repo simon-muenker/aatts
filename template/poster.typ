@@ -1,5 +1,5 @@
 // ---- theme
-#import "@preview/aatts:0.1.0": constants, poster
+#import "@preview/aatts:0.2.0": constants, poster
 
 // ---- partials
 #import "partials/helpers.typ": gap, note, meta

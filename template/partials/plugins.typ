@@ -3,7 +3,7 @@
 #import "@preview/cades:0.3.1" as cades
 #import "@preview/tdtr:0.6.1" as tdtr
 
-#import "@preview/aatts:0.1.0": constants
+#import "@preview/aatts:0.2.0": constants
 #import "helpers.typ": scales, pick
 
 

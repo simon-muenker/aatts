@@ -1,6 +1,5 @@
 // ---- theme
-// #import "@preview/aatts:0.1.0": constants, article, scales
-#import "../lib/aatts/lib.typ": constants, article, scales
+#import "@preview/aatts:0.2.0": constants, article, scales
 
 // ---- partials
 #import "partials/plugins.typ": tree

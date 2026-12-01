@@ -2,16 +2,16 @@
 
 A small design system for academic slides, posters, articles, theses and letters: a shared palette and type scale, a 16:9 slide theme with title, split-title and content layouts, an A0 poster theme with a multi-column layout, an A4 article theme with a title block, abstract and numbered sections, a single-column A4 book theme for theses with a title page, front matter, chapters and appendix, a DIN 5008 letter theme with letterhead, address field and fold marks, and widgets for cards, key statements and simple bar charts. All themes share the same building blocks, so a deck, a poster, a paper, a thesis and a letter look like they belong together. This repository should be used in academic teaching (including Trier University) as an easy way into Typst: all students can use these as building templates for their slides, poster, paper or thesis and fulfill thereby the layout requirements.
 
-![Poster and slides built with the template](https://github.com/simon-muenker/aatts/blob/v0.1.0/docs/preview.png?raw=true)
+![Poster and slides built with the template](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/preview.png?raw=true)
 
-**Rendered examples:** [docs/example_article.pdf](https://github.com/simon-muenker/aatts/blob/v0.1.0/docs/example_article.pdf) · [docs/example_poster.pdf](https://github.com/simon-muenker/aatts/blob/v0.1.0/docs/example_poster.pdf) · [docs/example_slides.pdf](https://github.com/simon-muenker/aatts/blob/v0.1.0/docs/example_slides.pdf)
+**Rendered examples:** [docs/example_article.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_article.pdf) · [docs/example_poster.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_poster.pdf) · [docs/example_slides.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_slides.pdf)
 
 ## Quick Start
 
 Create a new project from the template (in the Typst web app, choose *Start from template* and search for `aatts`):
 
 ```sh
-typst init @preview/aatts:0.1.0 my-project
+typst init @preview/aatts:0.2.0 my-project
 cd my-project
 ```
 
@@ -80,7 +80,7 @@ To change the sizes, pass new bases (the `md` value of a scale) to the theme wit
 `slides.units.space`, `.font` and `.weight` always hold the defaults. To use the sizes set in the theme in your own code, call `scales()` (or the same `get()` of any format) in `context`:
 
 ```typ
-#import "@preview/aatts:0.1.0": scales
+#import "@preview/aatts:0.2.0": scales
 
 #context v(scales().space.md)
 ```
@@ -108,7 +108,7 @@ Every theme takes a `highlight` colour (default `constants.palette.red`). It col
 ## `slides`
 
 ```typ
-#import "@preview/aatts:0.1.0": constants, slides
+#import "@preview/aatts:0.2.0": constants, slides
 
 #show: slides.theme.style.with(footer: [Presentation Title · Venue, Date])
 #set document(title: "Presentation Title", author: "Author Name")
@@ -175,7 +175,7 @@ Page without margins, header or footer, e.g. for a full-bleed image.
 ## `poster`
 
 ```typ
-#import "@preview/aatts:0.1.0": constants, poster
+#import "@preview/aatts:0.2.0": constants, poster
 
 #show: poster.theme.style
 #set document(title: "Poster Title", author: "Author Name")
@@ -208,7 +208,7 @@ The header holds `meta-top`, the title and an optional subtitle on the left; it 
 ## `article`
 
 ```typ
-#import "@preview/aatts:0.1.0": constants, article
+#import "@preview/aatts:0.2.0": constants, article
 
 #show: article.theme.style.with(header: [Short Title · Author Name])
 #set document(title: "Article Title", author: "Author Name")
@@ -240,7 +240,7 @@ All head parts are named, including `title:`; a positional argument before the b
 ## `book`
 
 ```typ
-#import "@preview/aatts:0.1.0": constants, book
+#import "@preview/aatts:0.2.0": constants, book
 
 #show: book.theme.style
 #set document(title: "Thesis Title", author: "Author Name")
@@ -293,7 +293,7 @@ Lists of figures and tables, titled *List of Figures* and *List of Tables*. Furt
 ## `letter`
 
 ```typ
-#import "@preview/aatts:0.1.0": constants, letter
+#import "@preview/aatts:0.2.0": constants, letter
 
 #show: letter.theme.style
 #set document(title: "Letter Subject", author: "Author Name")

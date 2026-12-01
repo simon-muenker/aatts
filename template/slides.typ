@@ -6,7 +6,7 @@
 #show: codly.theme("github-light")
 
 // ---- theme
-#import "@preview/aatts:0.1.0": constants, slides, scales
+#import "@preview/aatts:0.2.0": constants, slides, scales
 
 // ---- partials
 #import "partials/helpers.typ": split, gap, meta, note, vspace, hspace

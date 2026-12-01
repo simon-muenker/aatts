@@ -1,6 +1,6 @@
 [package]
 name = "aatts"
-version = "0.1.0"
+version = "0.2.0"
 entrypoint = "lib/aatts/lib.typ"
 authors = ["Simon Münker <https://simon-muenker.github.io/>"]
 license = "MIT"

@@ -3,7 +3,7 @@
 // all helpers read their sizes from the unit setup of the active theme
 // (like the aatts widgets), so the same call scales with each format
 
-#import "@preview/aatts:0.1.0": constants, scales
+#import "@preview/aatts:0.2.0": constants, scales
 
 
 // `value` of `scale` (e.g. `scales().space`): a key of the scale (e.g. "md")

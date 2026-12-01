@@ -1,5 +1,5 @@
 // ---- theme
-#import "@preview/aatts:0.1.0": letter, scales
+#import "@preview/aatts:0.2.0": letter, scales
 
 // ---- partials
 #import "partials/helpers.typ": meta, vspace

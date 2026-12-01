@@ -1,4 +1,4 @@
-#import "@preview/aatts:0.1.0": constants, slides, poster, article
+#import "@preview/aatts:0.2.0": constants, slides, poster, article
 
 // data
 #import "slides.typ" as example-slides
