@@ -9,7 +9,7 @@ repository = "https://github.com/simon-muenker/aatts"
 keywords = ["academic", "research", "presentation", "slides", "poster", "thesis", "letter", "din-5008"]
 categories = ["presentation", "poster", "paper", "thesis", "office"]
 compiler = "0.15.0"
-exclude = ["Makefile", ".gitignore", "/.git/", "/docs/", "/scripts/"]
+exclude = ["Makefile", ".gitignore", "/.git/", "/docs/", "/scripts/", "/tmp/"]
 
 [template]
 path = "template"

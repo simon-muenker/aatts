@@ -4,7 +4,7 @@ A small design system for academic slides, posters, articles, theses and letters
 
 ![Poster and slides built with the template](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/preview.png?raw=true)
 
-**Rendered examples:** [docs/example_article.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_article.pdf) · [docs/example_poster.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_poster.pdf) · [docs/example_slides.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_slides.pdf)
+**Rendered examples:** [docs/example_article.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_article.pdf) · [docs/example_book.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_book.pdf) · [docs/example_letter.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_letter.pdf) · [docs/example_poster.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_poster.pdf) · [docs/example_slides.pdf](https://github.com/simon-muenker/aatts/blob/v0.2.0/docs/example_slides.pdf)
 
 ## Quick Start
 
@@ -227,7 +227,7 @@ The header holds `meta-top`, the title and an optional subtitle on the left; it 
 #bibliography("references.bib", title: [References])
 ```
 
-The theme sets an A4 page (`paper`), a running `header` from the second page on, centred page numbers, justified text, numbered sections (`=` and `==, ===` stays unnumbered) and numbered equations.
+The theme sets an A4 page (`paper`), a running `header` from the second page on, centred page numbers, justified text, numbered sections (`=` and `==`; `===` and below stay unnumbered) and numbered equations.
 
 ### `layouts.base`
 
@@ -370,22 +370,60 @@ Takes one dictionary per row: the `label`, the `share` between 0 and 1, the `val
 )
 ```
 
+## Template Partials
+
+The starters share their helpers in `partials/`. They are part of your project, not of the package, so change them as you need. All of them take their content as arguments and follow the units of the theme, and diagrams wider than their container are scaled down to fit. `book.typ` shows each display in its appendix.
+
+| File            | Holds                                                                          |
+|-----------------|--------------------------------------------------------------------------------|
+| `helpers.typ`   | layout helpers: `split`, `gap`, `vspace`, `hspace`, `fit`, `note`, `meta`      |
+| `plugins.typ`   | `tree` (tidy tree) and `qr` (QR code)                                          |
+| `displays.typ`  | text and data in plain Typst: `quoted`, `tag`, `match`, `bracket`, `grouped-table`, `tiles`, `heatmap`, `spans` |
+| `diagrams.typ`  | diagrams with third-party packages: `syntax-tree` (w/ `sink`), `dependency`, `levels`, `triangle`, `offsets`, `converge`, `flow` |
+| `content.typ`   | placeholder content of the examples                                            |
+
+```typ
+#import "partials/displays.typ": grouped-table, heatmap
+#import "partials/diagrams.typ": dependency, flow
+
+// steps in rows of three, every second row from right to left
+#flow(columns: 3, [Collect], [Clean], [Annotate], [Train], [Evaluate], [Report])
+
+// arcs from head to dependent, by index of the word
+#dependency(([The], [student], [writes]), ((1, 0, [det]), (2, 1, [nsubj])))
+
+// values between 0 and 1, one row per label
+#heatmap(([A], [B]), ((1, .4), (.4, 1)))
+
+// `kind: table`, since the figure cannot see the table inside the partial
+#figure(
+  kind: table,
+  caption: [Parts of speech.],
+  grouped-table(
+    ([Class], [Tag], [Example]),
+    ([Open], (([NOUN], [draft]), ([VERB], [revise]))),
+    ([Closed], (([DET], [every]),)),
+  ),
+)
+```
+
 ## Development
 
 **NOTE:** The development workflow is optimized and test for macOS only. The `make` targets may break on other operating systems.
 
 | Command               | Description                                                           |
 |-----------------------|-----------------------------------------------------------------------|
-| `make install_extras` | Install `oxipng` and `typst-package-check`.                           |
-| `make test`           | Initialise a project from the template and compile it.                |
+| `make install_extras` | Install `oxipng`, `typst-package-check` and `fswatch`.                |
+| `make test`           | Initialise a project from the template and compile every starter.     |
 | `make check`          | Lint the package with `typst-package-check`.                          |
 | `make thumbnail`      | Render `thumbnail.png` and `docs/preview.png` from `template/main.typ`. |
 | `make examples`       | Render `docs/example_slides.pdf, docs/example_poster.pdf, docs/example_article.pdf, docs/example_book.pdf` and `docs/example_letter.pdf`. |
 | `make link`           | Link the checkout into the system package folder (for editors).       |
 | `make unlink`         | Remove that link again.                                               |
-| `make clean`          | Remove the build directory.     
+| `make watch`          | Run `make test` on every change in `lib/`.                            |
+| `make clean`          | Remove the build directory.                                           |
 
-The full examples in [template](template/) also show third-party packages (`tdtr, codly, cades`).
+The full examples in [template](template/) also show third-party packages (`tdtr, codly, cades, cetz, fletcher`).
 
 ## License
 

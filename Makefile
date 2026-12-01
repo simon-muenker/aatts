@@ -1,6 +1,6 @@
 # Local testing of the Typst template package.
 #
-#   make test        init a project from the template and compile it
+#   make test        init a project from the template and compile every starter
 #   make thumbnail   compose thumbnail.png from the components (template/main.typ)
 #   make clean       remove the build directory
 #   make link        link the repo into the system package folder (for editors)
@@ -15,10 +15,10 @@ NAME    := $(shell sed -n 's/^name *= *"\(.*\)"/\1/p' typst.toml)
 VERSION := $(shell sed -n 's/^version *= *"\(.*\)"/\1/p' typst.toml)
 
 BUILD := /tmp/$(NAME)-test
-DOC   := $(BUILD)/project/main.typ
+DOCS  := main slides poster article book letter
 LINK  := $(HOME)/Library/Application Support/typst/packages/preview/$(NAME)/$(VERSION)
 
-.PHONY: install_extras test thumbnail examples clean link unlink packages check
+.PHONY: install_extras test thumbnail examples clean link unlink packages check watch
 
 install_extras:
 	cargo install oxipng
@@ -42,7 +42,7 @@ packages:
 test: packages
 	@rm -rf "$(BUILD)/project"
 	typst init "@preview/$(NAME):$(VERSION)" "$(BUILD)/project"
-	typst compile "$(DOC)"
+	for doc in $(DOCS); do typst compile "$(BUILD)/project/$$doc.typ" || exit 1; done
 
 thumbnail: packages
 	typst compile --root . -f png --ppi 300 template/main.typ thumbnail.png
