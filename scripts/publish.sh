@@ -1,15 +1,23 @@
 #!/usr/bin/env bash
 # Publish this package to Typst Universe: fork typst/packages, copy the
 # committed package files into packages/preview/<name>/<version>, push a
-# branch to the fork and open the pull request form in the browser.
+# branch to the fork and open the pull request, w/ the description in <body-file>
+# or, without one, through the form in the browser.
 #
 # Requires: git, tar, GitHub CLI (`brew install gh && gh auth login`).
-# Usage:    scripts/publish.sh
+# Usage:    scripts/publish.sh [<body-file>]
 set -euo pipefail
 
 UPSTREAM="typst/packages"
 # Development-only paths that must not be committed to typst/packages.
-SKIP="Makefile .gitignore .gitattributes .github scripts docs"
+SKIP="Makefile CHANGELOG.md .gitignore .gitattributes .github scripts docs"
+
+BODY="${1:-}"
+if [ -n "$BODY" ]; then
+  [ -f "$BODY" ] || { echo "error: $BODY not found" >&2; exit 1; }
+  # absolute, the script changes the directory below
+  BODY="$(cd "$(dirname "$BODY")" && pwd)/$(basename "$BODY")"
+fi
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NAME="$(sed -n 's/^name *= *"\(.*\)"/\1/p' "$ROOT/typst.toml" | head -n 1)"
@@ -51,5 +59,11 @@ git add "$PKG/$VERSION"
 git commit -m "$NAME:$VERSION"
 git push --force origin "$BRANCH"
 
-echo "==> Opening the pull request form (fill in the checklist, then submit)"
-gh pr create --repo "$UPSTREAM" --base main --head "${FORK%%/*}:$BRANCH" --title "$NAME:$VERSION" --web
+PR=(gh pr create --repo "$UPSTREAM" --base main --head "${FORK%%/*}:$BRANCH" --title "$NAME:$VERSION")
+if [ -n "$BODY" ]; then
+  echo "==> Creating the pull request"
+  "${PR[@]}" --body-file "$BODY"
+else
+  echo "==> Opening the pull request form (fill in the checklist, then submit)"
+  "${PR[@]}" --web
+fi
