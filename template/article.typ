@@ -5,9 +5,9 @@
 #import "partials/plugins.typ": tree
 #import "partials/content.typ": imrad, imrad-table, ega-figure, alpha-table, references
 
-#show: article.theme.style.with(header: [IMRaD in Four Pages · Author Name])
+#show: article.theme.style.with(header: [IMRaD: A Structural Research Outline · Author Name])
 #set document(
-  title: "IMRaD in Four Pages",
+  title: "IMRaD: Introduction, Methods, Results, and Discussion – A Structural Research Outline",
   author: "Author Name",
   date: auto,
 )
@@ -19,7 +19,7 @@
 
 #let hero = (
   title: [
-    IMRaD: Introduction, Methods, Results, and Dicussion -- A Structural Research Outline
+    IMRaD: Introduction, Methods, Results, and Discussion -- A Structural Research Outline
   ],
   subtitle: [
     A short paper on the structure of empirical research articles, written as a self-explanatory guideline for teaching and research.
@@ -57,28 +57,28 @@
   #v(article.units.space.md)
 
   #article.widgets.card(title: [Research Question], highlight: constants.palette.blue)[
-    What does each IMRaD section owe its reader, and how can a writer check that a draft delivers it?
+    What does each IMRaD section owe its reader, and how can a writer check a draft?
   ]
 ]
 
-// `placement` of the tree, a float across both columns by default (`none` keeps it in the flow)
-#let methods(work, placement: top) = [
+// the tree (across both columns) and the table float by default, `float: false` keeps them in the flow
+#let methods(work, float: true) = [
   == Material
 
   We draw on two handbooks that address the writer rather than the reviewer. #cite(<booth-etal-2016-craft>, form: "prose") treat research as an argument: a problem, a claim that responds to it, reasons and evidence that support the claim, and an acknowledgment of the questions a reader will raise. #cite(<zinsser-2006-writing>, form: "prose") treats nonfiction as a craft of clarity: simple sentences, no clutter, a strong lead, and an ending that stops when the point is made. We complement both with three studies of academic writing: the analysis of research introductions by #cite(<swales-1990-genre>, form: "prose"), the reader-expectation approach to scientific prose by #cite(<gopen-swan-1990-science>, form: "prose"), and the historical survey of IMRaD by #cite(<sollaci-pereira-2004-imrad>, form: "prose").
 
   == Procedure
 
-  We read the material for advice that concerns the structure of a paper, rather than its grammar or its citations, and assigned each piece of advice to the section in which a reader expects to see it applied. We then grouped the advice within each section into a small number of _moves_, the steps a section takes to answer its question. @fig-imrad shows the resulting hierarchy, @tab-imrad the question each section answers.
+  We read the material for advice that concerns the structure of a paper, rather than its grammar or its citations, and assigned each piece of advice to the section in which a reader expects to see it applied. We then grouped the advice within each section into a small number of _moves_, the steps a section takes to answer its question. @fig-imrad shows the hierarchy, @tab-imrad the question each section answers.
 
   #figure(
     tree(imrad),
-    placement: placement,
-    scope: if placement == none { "column" } else { "parent" },
-    caption: [The IMRaD structure as a hierarchy of sections and the moves they make.],
+    placement: if float { top },
+    scope: if float { "parent" } else { "column" },
+    caption: [The IMRaD structure as a hierarchy of sections and their moves.],
   ) <fig-imrad>
 
-  #imrad-table() <tab-imrad>
+  #imrad-table(placement: if float { bottom }) <tab-imrad>
 
   The scheme gives a writer a test that needs no outside reader: for every paragraph of a draft, ask which of the four questions in @tab-imrad it answers. A paragraph that answers none of them is clutter in the sense of #cite(<zinsser-2006-writing>, form: "prose") and should be cut; a paragraph that answers the question of another section should be moved there.
 
@@ -93,9 +93,9 @@
   Every symbol is introduced in the sentence before the equation, so that a reader can skip the formula and still follow the argument.
 ]
 
-// `figure-width` of the EGA plot
-#let results(work, figure-width: 85%) = [
-  The material converges on one question per section. We report the findings in the order of @fig-imrad, preceded by the two parts every reader sees first, and illustrate the Results section with the worked example.
+// `figure-width` of the EGA plot, the table floats as in `methods`
+#let results(work, figure-width: 70%, float: true) = [
+  The material converges on one question per section. We report the findings in the order of @fig-imrad, preceded by the two parts every reader sees first, and illustrate the Results with the worked example.
 
   == Title and Abstract
 
@@ -119,7 +119,7 @@
 
   _The human answers are the most reliable, the language models fall in between, and the random baseline sets the floor._ @tab-alpha reports Cronbach's $alpha$ per humor style. The full human condition reaches the highest score in every style (0.790 to 0.841), the random baseline stays below 0.14, and the two 7B models lie in between, with Qwen2.5 7B dropping to 0.298 on self-defeating humor.
 
-  #alpha-table() <tab-alpha>
+  #alpha-table(placement: if float { auto }) <tab-alpha>
 
   Each of the two paragraphs leads with its claim, points to one graphic, and names the numbers a reader should take away. The interpretation of the scores is left to the Discussion.
 
@@ -127,7 +127,7 @@
 
   The Discussion answers the research question and says why the answer matters. #cite(<booth-etal-2016-craft>, form: "prose") recommend building it from the elements of the introduction in reverse order: begin with the main point, add a new significance or application, and close with a call for the research that remains. Between point and significance, it acknowledges the limits of the study and the alternatives a critical reader will raise, and it responds to them @booth-etal-2016-craft. A limit that the writer names first costs less credibility than one that a reviewer finds.
 
-  == Below the Sections: Paragraphs and Sentences
+  == Paragraphs and Sentences
 
   The logic of fixed places does not stop at the section headings. #cite(<gopen-swan-1990-science>, form: "prose") show that readers take many of their interpretive decisions from where information appears within a sentence. They expect the beginning of a sentence, the topic position, to link back to what they already know, and the end of a sentence, the stress position, to carry the new and important information. They also expect a grammatical subject to be followed soon by its verb. #cite(<booth-etal-2016-craft>, form: "prose") state the same principle as _old before new_. What IMRaD does for a #work, these expectations do for a sentence: they let the reader predict where to look. The last step is to cut what serves no purpose: "the secret of good writing is to strip every sentence to its cleanest components" @zinsser-2006-writing.
 ]
@@ -135,7 +135,7 @@
 #let discussion(work) = [
   *Main point.* Each section of an IMRaD #work owes its reader the answer to one question: why the work matters, how it was done, what it found, and what that means. A writer who checks every paragraph against @tab-imrad will notice the two flawed plans described by #cite(<booth-etal-2016-craft>, form: "prose") before a reader does: the narrative of the project shows up as paragraphs that answer no question, the patchwork of sources as an Introduction without a problem. The scheme adds no new rules; it orders existing ones by the place where a reader needs them.
 
-  *Other formats.* The four questions do not depend on the length of a text. A ten-minute talk answers them in a few slides each, and an audience that cannot reread a slide depends even more on a predictable order; a slide title that states the finding as a sentence, supported by visual evidence, improved comprehension over the common topic-and-bullets design in a study with engineering students @garner-alley-2013-slides. A thesis keeps the four questions as its chapters and adds the parts that a longer text needs: front matter that helps a reader find the way in, and back matter that holds the sources and the material behind the argument.
+  *Other formats.* The four questions do not depend on the length of a text. A ten-minute talk answers them in a few slides each, and an audience that cannot reread a slide depends even more on a predictable order; a slide title that states the finding as a sentence, supported by visual evidence, improved comprehension over the common topic-and-bullets design in a study with engineering students @garner-alley-2013-slides. A thesis keeps the four questions as its chapters and adds front matter that leads the reader in and back matter that holds the sources.
 
   *Limits.* We condensed the advice of a small and deliberately selected set of sources, all written in and for English-language academia. We did not test the scheme with readers, so we cannot claim that it improves comprehension, only that it is consistent with the advice it summarizes. IMRaD itself is a convention and not a law: many fields merge Results and Discussion, add a separate Conclusion, or, like much of the humanities, argue in a plan of their own @booth-etal-2016-craft. The worked example serves to illustrate how results are reported, not to make a claim about language models.
 ]
@@ -149,10 +149,15 @@
 // Body
 // ============================================================
 
-#let body = [
+// the part that fits on the first page, main.typ shows it in the preview
+#let first-page = [
   = Introduction
 
   #introduction("paper")
+]
+
+#let body = [
+  #first-page
 
   = Methods
 
@@ -173,7 +178,6 @@
   #references(title: [References])
 ]
 
-// `body` is a variable, main.typ reuses it (w/ `hero`) for the preview
 #show: article.layouts.base.with(..hero)
 
 #body
